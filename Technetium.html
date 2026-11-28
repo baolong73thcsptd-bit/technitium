@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technetium (Tc) - Nguyên Tố Nhân Tạo Đầu Tiên & Y Học Hạt Nhân</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        tcDark: '#090d16',
+                        tcCard: '#0f172a',
+                        tcEmerald: '#10b981',
+                        tcCyan: '#06b6d4',
+                        tcTeal: '#0d9488',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ánh sáng Cherenkov & Y học hạt nhân */
+        .cherenkov-gradient {
+            background: linear-gradient(135deg, #059669 0%, #0891b2 55%, #0284c7 100%);
+        }
+        .cherenkov-text {
+            background: linear-gradient(90deg, #6ee7b7 0%, #22d3ee 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(16, 185, 129, 0.22);
+        }
+        .tc-element-glow {
+            box-shadow: 0 0 45px -8px rgba(16, 185, 129, 0.35), inset 0 0 24px rgba(6, 182, 212, 0.18);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .tc-element-glow:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 20px 55px -8px rgba(6, 182, 212, 0.5), inset 0 0 30px rgba(16, 185, 129, 0.28);
+        }
+        /* Nền lưới chẩn đoán y tế */
+        .medical-grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        /* Hiệu ứng phát xạ Gamma 140 keV */
+        @keyframes gammaPulse {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            70% { transform: scale(1.9); opacity: 0; }
+            100% { transform: scale(2.1); opacity: 0; }
+        }
+        .gamma-wave {
+            animation: gammaPulse 1.8s infinite cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gamma-wave-delay {
+            animation: gammaPulse 1.8s infinite 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        /* Thanh trượt thời gian tùy chỉnh */
+        input[type="range"].tc-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"].tc-slider::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #10b981, #06b6d4);
+        }
+        input[type="range"].tc-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #f8fafc;
+            border: 3px solid #10b981;
+            margin-top: -7px;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.8);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].tc-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        /* Thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+    </style>
+</head>
+<body class="bg-tcDark text-slate-200 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950 medical-grid-bg">
+
+    <!-- 1. THANH ĐIỀU HƯỚNG (STICKY HEADER) -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-tcDark/90 backdrop-blur-md border-b border-emerald-500/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#tong-quan" class="flex items-center space-x-3 group">
+                    <div class="w-9 h-9 rounded-lg cherenkov-gradient border border-emerald-300/40 flex items-center justify-center font-mono font-extrabold text-white shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                        43
+                    </div>
+                    <span class="font-mono font-bold text-base sm:text-lg tracking-tight text-white">
+                        43 Tc <span class="text-emerald-400 font-normal">|</span> <span class="font-sans font-bold cherenkov-text">Technetium</span>
+                    </span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
+                    <a href="#tong-quan" class="text-slate-300 hover:text-emerald-400 transition-colors py-2">Tổng quan</a>
+                    <a href="#mo-hinh-tuong-tac" class="text-emerald-300 hover:text-cyan-300 transition-colors py-2 flex items-center gap-1.5 font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        Mô hình tương tác
+                    </a>
+                    <a href="#tinh-chat" class="text-slate-300 hover:text-cyan-400 transition-colors py-2">Tính chất</a>
+                    <a href="#ung-dung-y-hoc" class="text-slate-300 hover:text-emerald-400 transition-colors py-2">Ứng dụng y học</a>
+                    <a href="#lich-su" class="text-slate-300 hover:text-cyan-400 transition-colors py-2">Lịch sử</a>
+                </nav>
+
+                <!-- Nút Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Mở menu điều hướng" class="md:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-tcCard border-b border-emerald-500/20 px-4 pt-2 pb-4 space-y-1.5 shadow-2xl">
+            <a href="#tong-quan" class="block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800">Tổng quan</a>
+            <a href="#mo-hinh-tuong-tac" class="block px-3.5 py-2.5 rounded-xl text-base font-semibold text-emerald-400 hover:bg-slate-800">Mô hình tương tác</a>
+            <a href="#tinh-chat" class="block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800">Tính chất</a>
+            <a href="#ung-dung-y-hoc" class="block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800">Ứng dụng y học</a>
+            <a href="#lich-su" class="block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800">Lịch sử</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION & THẺ NGUYÊN TỐ TƯƠNG TÁC -->
+    <section id="tong-quan" class="pt-28 pb-16 md:pt-36 md:pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <!-- Hiệu ứng ánh sáng Cherenkov nền -->
+        <div class="absolute top-16 left-1/5 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/5 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Nội dung giới thiệu -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-xs font-semibold text-emerald-300">
+                    <i class="fa-solid fa-radiation text-emerald-400 animate-spin" style="animation-duration: 9s;"></i>
+                    <span>Nhóm 7 (VIIB) • Chu kỳ 5 • Phân lớp d (Kim loại chuyển tiếp)</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-white leading-tight">
+                    <span class="cherenkov-text">Technetium (Tc)</span> — Nguyên tố nhân tạo đầu tiên trên Trái Đất
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-300/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Là nguyên tố nhẹ nhất trong bảng tuần hoàn <strong class="text-emerald-300">không sở hữu bất kỳ đồng vị bền nào</strong>, Technetium được tạo ra nhân tạo trong phòng thí nghiệm năm 1937. Ngày nay, đồng vị kích thích <span class="font-mono text-cyan-300 font-semibold">⁹⁹ᵐTc</span> của nó đóng vai trò sống còn trong <strong class="text-white">y học hạt nhân hiện đại</strong>, giúp chẩn đoán chính xác hàng chục triệu ca bệnh mỗi năm.
+                </p>
+
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#mo-hinh-tuong-tac" class="px-6 py-3.5 rounded-xl cherenkov-gradient text-white font-semibold shadow-lg shadow-emerald-600/25 hover:opacity-95 transition-all flex items-center border border-emerald-300/30">
+                        <span>Khám phá Mô hình Hạt nhân & Phân rã</span>
+                        <i class="fa-solid fa-atom ml-2.5"></i>
+                    </a>
+                    <a href="#ung-dung-y-hoc" class="px-6 py-3.5 rounded-xl glass-panel hover:bg-slate-800/90 text-slate-200 font-semibold transition-all">
+                        Ứng dụng Y học Hạt nhân
+                    </a>
+                </div>
+            </div>
+
+            <!-- Thẻ Nguyên tố Hóa học Tương tác (43 Tc) -->
+            <div class="lg:col-span-5 flex flex-col items-center">
+                <div id="tc-element-card" onclick="toggleTcElementCard()" role="button" tabindex="0" aria-label="Thẻ nguyên tố Technetium, bấm để xem chi tiết"
+                     class="cursor-pointer w-72 sm:w-80 rounded-3xl glass-panel border-2 border-emerald-400/50 p-6 tc-element-glow relative select-none">
+                    
+                    <!-- Hàng trên: Số hiệu 43 & Phân lớp -->
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-cyan-300/80 block">Số hiệu nguyên tử</span>
+                            <span class="font-mono text-4xl font-extrabold text-emerald-400">43</span>
+                        </div>
+                        <div class="text-right font-mono text-xs text-slate-300 space-y-0.5 bg-slate-950/80 px-2.5 py-1.5 rounded-lg border border-cyan-500/30">
+                            <div>2</div>
+                            <div>8</div>
+                            <div>18</div>
+                            <div class="text-cyan-400 font-bold">13</div>
+                            <div class="text-emerald-400 font-bold">2</div>
+                        </div>
+                    </div>
+
+                    <!-- Trung tâm: Ký hiệu Tc, Tên & Phân loại -->
+                    <div class="my-5 text-center">
+                        <div class="font-mono text-7xl sm:text-8xl font-extrabold tracking-tighter cherenkov-text drop-shadow-md">
+                            Tc
+                        </div>
+                        <h2 class="text-2xl font-bold text-white mt-2 tracking-wide">Technetium</h2>
+                        <p class="text-xs text-cyan-300/90 mt-1">Kim loại chuyển tiếp • Phân lớp d</p>
+                    </div>
+
+                    <!-- Đáy thẻ: Nguyên tử khối [98] & Nhóm/Chu kỳ -->
+                    <div class="pt-4 border-t border-slate-700/80 flex justify-between items-center text-sm">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Nguyên tử khối</span>
+                            <span class="font-mono font-bold text-emerald-300 text-base">[98] u</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-slate-400 block">Vị trí bảng tuần hoàn</span>
+                            <span class="font-mono font-semibold text-cyan-300">Nhóm 7 • Chu kỳ 5</span>
+                        </div>
+                    </div>
+
+                    <!-- Phần mở rộng khi người dùng bấm vào thẻ -->
+                    <div id="tc-card-extended" class="hidden mt-4 pt-3.5 border-t border-dashed border-emerald-400/40 text-xs text-slate-200 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Cấu hình electron:</span>
+                            <span class="font-mono font-bold text-cyan-300">[Kr] 4d⁵ 5s²</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Độ âm điện (Pauling):</span>
+                            <span class="font-mono font-bold text-white">1.90</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Số oxi hóa phổ biến:</span>
+                            <span class="font-mono font-bold text-emerald-300">+4, +6, +7</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Bán kính nguyên tử:</span>
+                            <span class="font-mono font-bold text-sky-300">136 pm</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-400">Trạng thái hạt nhân:</span>
+                            <span class="font-mono font-bold text-amber-300">Phóng xạ (Không đồng vị bền)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="toggleTcElementCard()" class="mt-3.5 text-xs text-emerald-300 hover:text-cyan-300 transition-colors flex items-center gap-1.5 py-1.5 px-3.5 rounded-full bg-slate-900/90 border border-emerald-500/30">
+                    <i id="tc-card-icon" class="fa-solid fa-hand-pointer text-emerald-400"></i>
+                    <span id="tc-card-hint">Bấm vào thẻ để lật mở thông số lượng tử chi tiết</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. KHU VỰC MÔ HÌNH TƯƠNG TÁC CHUYÊN SÂU (2 MÔ HÌNH) -->
+    <section id="mo-hinh-tuong-tac" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-slate-950/60 border-y border-emerald-500/20">
+        <div class="max-w-6xl mx-auto space-y-16">
+            <!-- Tiêu đề khu vực mô hình -->
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Phòng thí nghiệm Vật lý Hạt nhân Tương tác</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Mô hình Nguyên tử & Phân rã Y học</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Trực quan hóa cấu trúc 43 electron chuyển động quanh hạt nhân phóng xạ và cơ chế phát tia Gamma của đồng vị vàng <span class="font-mono text-cyan-300">⁹⁹ᵐTc</span> trong chẩn đoán SPECT.
+                </p>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- MÔ HÌNH 1: MÔ HÌNH NGUYÊN TỬ & HẠT NHÂN BOHR / ORBITAL    -->
+            <!-- ========================================================= -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl border border-cyan-500/30">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-xs font-semibold text-cyan-300 mb-2">
+                            <i class="fa-solid fa-atom"></i>
+                            <span>Mô hình 01 • Cấu trúc Lượng tử</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white">Mô hình Nguyên tử Technetium-98 (43p, 55n)</h3>
+                    </div>
+
+                    <!-- Các nút điều khiển chế độ xem -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setAtomViewMode('all')" id="btn-mode-all" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-emerald-600 text-white shadow-lg shadow-emerald-600/25">
+                            Toàn bộ 43 Electron
+                        </button>
+                        <button onclick="setAtomViewMode('valence')" id="btn-mode-valence" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-800/90 text-slate-300 hover:bg-slate-700 border border-slate-700">
+                            Lớp vỏ hóa trị (4d⁵ 5s²)
+                        </button>
+                        <button onclick="cycleAtomSpeed()" id="btn-mode-speed" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-800/90 text-cyan-300 hover:bg-slate-700 border border-cyan-500/30 flex items-center gap-1.5">
+                            <i class="fa-solid fa-gauge-high"></i>
+                            <span id="speed-label">Tốc độ: 1x</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mt-8">
+                    <!-- Canvas trực quan hóa nguyên tử -->
+                    <div class="lg:col-span-7 flex flex-col items-center">
+                        <div id="atom-canvas-wrapper" class="w-full max-w-[460px] aspect-square relative rounded-2xl bg-slate-950/90 border border-slate-800 flex items-center justify-center overflow-hidden shadow-inner">
+                            <canvas id="tc-atom-canvas" class="w-full h-full block cursor-pointer"></canvas>
+                            <!-- Nhãn trạng thái góc trên trái -->
+                            <div class="absolute top-3 left-3 bg-slate-900/85 backdrop-blur px-3 py-1.5 rounded-lg border border-slate-700/80 text-[11px] font-mono text-slate-300 pointer-events-none">
+                                <span class="text-emerald-400 font-bold">43p⁺</span> • <span class="text-cyan-400 font-bold">55n⁰</span> • <span class="text-amber-300">Hạt nhân phóng xạ</span>
+                            </div>
+                            <!-- Nhãn góc dưới -->
+                            <div class="absolute bottom-3 left-3 right-3 text-center text-[11px] text-slate-400 pointer-events-none">
+                                Di chuột qua các quỹ đạo hoặc bấm chọn lớp vỏ bên phải để xem chi tiết
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bảng điều khiển & Chú thích chi tiết 5 lớp vỏ (K, L, M, N, O) -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Thông tin lớp vỏ đang chọn</span>
+                                <span id="selected-shell-badge" class="font-mono text-xs px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Tổng quan 5 lớp</span>
+                            </div>
+                            <h4 id="shell-detail-title" class="text-lg font-bold text-white">Cấu hình: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d⁵ 5s²</h4>
+                            <p id="shell-detail-desc" class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                                Hạt nhân gồm <strong>43 proton</strong> và <strong>55 neutron</strong> (đồng vị ⁹⁸Tc) nhấp nháy biểu thị trạng thái không bền phóng xạ. Các electron phân bố trên 5 lớp vỏ theo thứ tự: <strong>2 - 8 - 18 - 13 - 2</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Danh sách 5 lớp vỏ tương tác -->
+                        <div class="space-y-2" id="shell-selector-list">
+                            <button onclick="selectShell(0)" data-shell="0" class="shell-item w-full flex items-center justify-between p-3 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-slate-800 text-left transition-all">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-slate-800 text-cyan-300 font-mono font-bold text-xs flex items-center justify-center border border-cyan-500/30">K</span>
+                                    <div>
+                                        <span class="text-sm font-semibold text-white block">Lớp K (n = 1)</span>
+                                        <span class="text-[11px] font-mono text-slate-400">Phân lớp: 1s²</span>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-sm font-bold text-cyan-300">2 e⁻</span>
+                            </button>
+
+                            <button onclick="selectShell(1)" data-shell="1" class="shell-item w-full flex items-center justify-between p-3 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-slate-800 text-left transition-all">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-slate-800 text-cyan-300 font-mono font-bold text-xs flex items-center justify-center border border-cyan-500/30">L</span>
+                                    <div>
+                                        <span class="text-sm font-semibold text-white block">Lớp L (n = 2)</span>
+                                        <span class="text-[11px] font-mono text-slate-400">Phân lớp: 2s² 2p⁶</span>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-sm font-bold text-cyan-300">8 e⁻</span>
+                            </button>
+
+                            <button onclick="selectShell(2)" data-shell="2" class="shell-item w-full flex items-center justify-between p-3 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-slate-800 text-left transition-all">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-slate-800 text-cyan-300 font-mono font-bold text-xs flex items-center justify-center border border-cyan-500/30">M</span>
+                                    <div>
+                                        <span class="text-sm font-semibold text-white block">Lớp M (n = 3)</span>
+                                        <span class="text-[11px] font-mono text-slate-400">Phân lớp: 3s² 3p⁶ 3d¹⁰</span>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-sm font-bold text-cyan-300">18 e⁻</span>
+                            </button>
+
+                            <button onclick="selectShell(3)" data-shell="3" class="shell-item w-full flex items-center justify-between p-3 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-emerald-500/30 text-left transition-all">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-emerald-950 text-emerald-300 font-mono font-bold text-xs flex items-center justify-center border border-emerald-500/40">N</span>
+                                    <div>
+                                        <span class="text-sm font-semibold text-white flex items-center gap-1.5">
+                                            Lớp N (n = 4) <span class="text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">Chứa 4d⁵ hóa trị</span>
+                                        </span>
+                                        <span class="text-[11px] font-mono text-slate-400">Phân lớp: 4s² 4p⁶ 4d⁵</span>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-sm font-bold text-emerald-300">13 e⁻</span>
+                            </button>
+
+                            <button onclick="selectShell(4)" data-shell="4" class="shell-item w-full flex items-center justify-between p-3 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-emerald-500/30 text-left transition-all">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-lg bg-emerald-950 text-emerald-300 font-mono font-bold text-xs flex items-center justify-center border border-emerald-500/40">O</span>
+                                    <div>
+                                        <span class="text-sm font-semibold text-white flex items-center gap-1.5">
+                                            Lớp O (n = 5) <span class="text-[10px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">Ngoài cùng 5s²</span>
+                                        </span>
+                                        <span class="text-[11px] font-mono text-slate-400">Phân lớp: 5s²</span>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-sm font-bold text-emerald-300">2 e⁻</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- MÔ HÌNH 2: MÔ PHỎNG CHU KỲ BÁN RÃ & PHÂN RÃ GAMMA 99mTc   -->
+            <!-- ========================================================= -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl border border-emerald-500/30">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-300 mb-2">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                            <span>Mô hình 02 • Y học Hạt nhân Chẩn đoán</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white">
+                            Mô phỏng Phân rã Đồng phân <span class="font-mono text-emerald-400">⁹⁹ᵐTc → ⁹⁹Tc + γ (140 keV)</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                            Chu kỳ bán rã chính xác: <strong class="font-mono text-cyan-300">t₁/₂ = 6,01 giờ</strong> (≈ 6 giờ)
+                        </p>
+                    </div>
+
+                    <!-- Nút chạy mô phỏng thời gian thực -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button id="btn-toggle-decay-sim" onclick="toggleDecaySimulation()" class="px-5 py-2.5 rounded-xl cherenkov-gradient text-white font-semibold text-sm shadow-lg shadow-emerald-600/25 hover:opacity-95 transition-all flex items-center gap-2">
+                            <i id="decay-play-icon" class="fa-solid fa-play"></i>
+                            <span id="decay-play-text">Chạy mô phỏng thời gian thực</span>
+                        </button>
+                        <button onclick="resetDecaySimulation()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold border border-slate-700 transition-all">
+                            <i class="fa-solid fa-rotate-left mr-1.5"></i>0 giờ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thanh trượt điều khiển thời gian từ 0 đến 36 giờ -->
+                <div class="mt-6 bg-slate-900/90 rounded-2xl border border-slate-800 p-5">
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                        <label for="decay-time-slider" class="text-sm font-semibold text-slate-200 flex items-center gap-2">
+                            <i class="fa-regular fa-clock text-emerald-400"></i>
+                            <span>Thời gian sau khi tiêm dược chất phóng xạ (t):</span>
+                        </label>
+                        <div class="flex items-center gap-3">
+                            <span id="half-life-count-badge" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyan-950 text-cyan-300 border border-cyan-500/30">
+                                0.00 chu kỳ bán rã
+                            </span>
+                            <span id="decay-time-display" class="font-mono text-xl sm:text-2xl font-extrabold text-emerald-400">
+                                0.0 giờ
+                            </span>
+                        </div>
+                    </div>
+
+                    <input id="decay-time-slider" type="range" min="0" max="36" step="0.1" value="0" oninput="onDecaySliderInput(this.value)" class="tc-slider w-full">
+
+                    <!-- Các mốc giờ nhanh -->
+                    <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-2 px-0.5">
+                        <button onclick="setDecayTime(0)" class="hover:text-emerald-400">0h (100%)</button>
+                        <button onclick="setDecayTime(6)" class="hover:text-emerald-400">6h (1 t₁/₂)</button>
+                        <button onclick="setDecayTime(12)" class="hover:text-emerald-400">12h (2 t₁/₂)</button>
+                        <button onclick="setDecayTime(18)" class="hover:text-emerald-400">18h (3 t₁/₂)</button>
+                        <button onclick="setDecayTime(24)" class="hover:text-emerald-400">24h (4 t₁/₂)</button>
+                        <button onclick="setDecayTime(30)" class="hover:text-emerald-400">30h (5 t₁/₂)</button>
+                        <button onclick="setDecayTime(36)" class="hover:text-emerald-400">36h (6 t₁/₂)</button>
+                    </div>
+                </div>
+
+                <!-- Khu vực hiển thị 3 phần trực quan: (a) Lưới 100 nguyên tử + Thanh tỷ lệ, (b) Nguồn phát tia Gamma SPECT, (c) Giải thích y học -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-stretch">
+                    
+                    <!-- (a) Lưới 100 nguyên tử & Biểu đồ thanh tỷ lệ -->
+                    <div class="lg:col-span-7 bg-slate-900/90 rounded-2xl border border-slate-800 p-5 sm:p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <h4 class="text-base font-bold text-white">Quần thể 100 hạt nhân mẫu (⁹⁹ᵐTc vs ⁹⁹Tc)</h4>
+                                <div class="flex items-center gap-4 text-xs">
+                                    <span class="flex items-center gap-1.5 text-emerald-300 font-medium">
+                                        <span class="w-3 h-3 rounded-sm bg-emerald-400 inline-block shadow shadow-emerald-400/50"></span>
+                                        ⁹⁹ᵐTc kích thích
+                                    </span>
+                                    <span class="flex items-center gap-1.5 text-slate-400 font-medium">
+                                        <span class="w-3 h-3 rounded-sm bg-slate-700 border border-slate-600 inline-block"></span>
+                                        ⁹⁹Tc đã phát Gamma
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Lưới 10x10 = 100 nguyên tử -->
+                            <div id="nuclei-grid-100" class="grid grid-cols-10 gap-1.5 sm:gap-2 p-3.5 rounded-xl bg-slate-950/90 border border-slate-800/90">
+                                <!-- 100 ô nguyên tử được sinh tự động bằng JS -->
+                            </div>
+                        </div>
+
+                        <!-- Biểu đồ thanh so sánh tỷ lệ phần trăm -->
+                        <div class="mt-5 space-y-3">
+                            <div class="flex justify-between text-xs sm:text-sm font-mono font-bold">
+                                <span class="text-emerald-400">⁹⁹ᵐTc còn lại: <span id="remaining-pct-text">100.0%</span></span>
+                                <span class="text-cyan-300">⁹⁹Tc đã phân rã: <span id="decayed-pct-text">0.0%</span></span>
+                            </div>
+                            <div class="w-full h-4 bg-slate-800 rounded-full overflow-hidden flex border border-slate-700">
+                                <div id="remaining-bar" class="h-full cherenkov-gradient transition-all duration-150" style="width: 100%"></div>
+                                <div id="decayed-bar" class="h-full bg-slate-700 transition-all duration-150" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- (b) Trực quan phát xạ Gamma 140 keV cho đầu dò SPECT & (c) Giải thích lâm sàng -->
+                    <div class="lg:col-span-5 flex flex-col gap-5">
+                        <!-- Bộ phát tia Gamma 140 keV phục vụ máy chụp SPECT -->
+                        <div class="bg-slate-900/90 rounded-2xl border border-cyan-500/30 p-5 flex items-center justify-between gap-4 relative overflow-hidden">
+                            <div class="space-y-1.5 z-10">
+                                <span class="text-[11px] font-mono uppercase tracking-wider text-cyan-400 block">Bức xạ chẩn đoán SPECT</span>
+                                <h4 class="text-lg font-bold text-white">Tia Gamma (γ) 140 keV</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    Không phát hạt alpha/beta gây tổn thương mô; chỉ phát photon Gamma đơn năng xuyên qua cơ thể để đầu dò SPECT ghi hình sắc nét.
+                                </p>
+                                <div class="pt-1">
+                                    <span class="text-xs font-mono text-emerald-300">Cường độ phát xạ tương đối: <strong id="gamma-intensity-text">100%</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- Hiệu ứng sóng phát xạ Gamma -->
+                            <div class="w-24 h-24 shrink-0 relative flex items-center justify-center">
+                                <div id="gamma-ring-1" class="absolute w-12 h-12 rounded-full border-2 border-cyan-400 gamma-wave"></div>
+                                <div id="gamma-ring-2" class="absolute w-12 h-12 rounded-full border-2 border-emerald-400 gamma-wave-delay"></div>
+                                <div id="gamma-core" class="w-11 h-11 rounded-full cherenkov-gradient flex items-center justify-center text-white font-mono font-extrabold text-xs shadow-lg shadow-cyan-500/40 z-10">
+                                    γ 140
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Giải thích tại sao chu kỳ 6 giờ là lý tưởng -->
+                        <div class="bg-emerald-950/35 rounded-2xl border border-emerald-500/30 p-5 flex-1 flex flex-col justify-center">
+                            <h4 class="text-base font-bold text-emerald-300 flex items-center gap-2 mb-2">
+                                <i class="fa-solid fa-user-doctor"></i>
+                                <span>Vì sao chu kỳ bán rã 6 giờ là "tỷ lệ vàng" y học?</span>
+                            </h4>
+                            <ul class="text-xs sm:text-sm text-slate-300 space-y-2 leading-relaxed">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
+                                    <span><strong>Đủ lâu để chụp chiếu:</strong> 6 giờ cho phép bác sĩ điều chế dược chất, tiêm vào tĩnh mạch và để chất đánh dấu tập trung đúng vào tim, xương hoặc khối u trước khi quét SPECT.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i>
+                                    <span><strong>Đủ nhanh để đào thải an toàn:</strong> Sau 24 giờ (4 chu kỳ), hoạt độ phóng xạ giảm chỉ còn <strong>6,25%</strong> và sau 36 giờ chỉ còn <strong>1,56%</strong>, giúp giảm tối đa liều chiếu xạ cho bệnh nhân.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. THÔNG SỐ KỸ THUẬT & TÍNH CHẤT VẬT LÝ / HÓA HỌC -->
+    <section id="tinh-chat" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Dữ liệu nguyên tử chuẩn</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Tính chất Vật lý & Hóa học</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Nằm giữa Mangan (Mn) và Rhenium (Re) trong nhóm 7, Technetium sở hữu nhiều tính chất hóa học tương đồng với Rhenium hơn là Mangan.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Bảng thông số kỹ thuật -->
+                <div class="lg:col-span-6 glass-panel rounded-2xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-table-list"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Thông số Vật lý Cơ bản</h3>
+                        </div>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 text-cyan-300 border border-slate-700">43 Tc</span>
+                    </div>
+
+                    <div class="divide-y divide-slate-800/90 text-sm sm:text-base">
+                        <div class="py-3.5 flex justify-between items-center">
+                            <span class="text-slate-400">Trạng thái (ở 20°C)</span>
+                            <span class="font-semibold text-white">Rắn, kim loại màu xám bạc</span>
+                        </div>
+                        <div class="py-3.5 flex justify-between items-center">
+                            <span class="text-slate-400">Nhiệt độ nóng chảy</span>
+                            <span class="font-mono font-bold text-emerald-400">2.157 °C (2.430 K)</span>
+                        </div>
+                        <div class="py-3.5 flex justify-between items-center">
+                            <span class="text-slate-400">Nhiệt độ sôi</span>
+                            <span class="font-mono font-bold text-cyan-400">4.265 °C (4.538 K)</span>
+                        </div>
+                        <div class="py-3.5 flex justify-between items-center">
+                            <span class="text-slate-400">Mật độ (Khối lượng riêng)</span>
+                            <span class="font-mono font-bold text-sky-300">11 g/cm³ (11,5 g/cm³ lý thuyết)</span>
+                        </div>
+                        <div class="py-3.5 flex justify-between items-center">
+                            <span class="text-slate-400">Cấu trúc tinh thể</span>
+                            <span class="font-semibold text-slate-200">Lục phương xếp chặt (HCP)</span>
+                        </div>
+                        <div class="py-3.5 flex justify-between items-center">
+                            <span class="text-slate-400">Đồng vị sống lâu nhất</span>
+                            <span class="font-mono font-semibold text-amber-300">⁹⁸Tc (t₁/₂ = 4,2 triệu năm)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tính chất hóa học nổi bật -->
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- Thẻ 1: Tương đồng Re & Mn -->
+                    <div class="glass-panel rounded-2xl p-6 hover:border-cyan-400/50 transition-colors">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0 mt-1">
+                                <i class="fa-solid fa-code-compare text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Tương đồng với Rhenium (Re) và Mangan (Mn)</h4>
+                                <p class="text-slate-300/85 text-sm mt-1.5 leading-relaxed">
+                                    Do hiệu ứng co lanthanide, bán kính nguyên tử của Technetium (136 pm) gần như bằng Rhenium (137 pm). Vì vậy, tính chất hóa học của Tc giống Re hơn Mn, dễ tạo các phức chất bền vững ở trạng thái oxi hóa từ <strong>+4 đến +7</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thẻ 2: Ion Pertechnetat TcO4- -->
+                    <div class="glass-panel rounded-2xl p-6 hover:border-emerald-400/50 transition-colors">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-1">
+                                <i class="fa-solid fa-shield-virus text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Ion Pertechnetat (<span class="font-mono text-emerald-300">TcO₄⁻</span>) chống ăn mòn thép</h4>
+                                <p class="text-slate-300/85 text-sm mt-1.5 leading-relaxed">
+                                    Khi hòa tan trong axit nitric hoặc nước cường toan, Technetium tạo ra axit pertechnic (<span class="font-mono text-cyan-300">HTcO₄</span>). Muối kali pertechnetat (<span class="font-mono text-emerald-300">KTcO₄</span>) ở nồng độ cực thấp (chỉ 55 ppm) có khả năng <strong>ức chế ăn mòn thép carbon gần như tuyệt đối</strong> ngay cả ở 250 °C.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thẻ 3: Tính siêu dẫn -->
+                    <div class="glass-panel rounded-2xl p-6 hover:border-sky-400/50 transition-colors">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 mt-1">
+                                <i class="fa-solid fa-bolt text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white">Kim loại Siêu dẫn Loại II</h4>
+                                <p class="text-slate-300/85 text-sm mt-1.5 leading-relaxed">
+                                    Ở nhiệt độ dưới <strong>7,46 K (-265,7 °C)</strong>, Technetium tinh khiết trở thành chất siêu dẫn loại II với độ sâu thâm nhập từ trường lớn, chỉ đứng sau Niobium trong nhóm các nguyên tố kim loại đơn chất.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ỨNG DỤNG THỰC TẾ (GRID 4 THẺ TRỰC QUAN) -->
+    <section id="ung-dung-y-hoc" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-slate-950/60 border-y border-emerald-500/20">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Ứng dụng Khoa học & Đời sống</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">4 Ứng dụng Tiêu biểu của Technetium</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Dù là nguyên tố phóng xạ nhân tạo, Technetium đã cứu sống hàng triệu bệnh nhân và mở ra chân trời mới cho vật lý thiên văn.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Thẻ 1: Chẩn đoán Y học hạt nhân -->
+                <div class="group glass-panel rounded-2xl p-6 sm:p-8 hover:-translate-y-1.5 hover:border-emerald-400/60 transition-all duration-300 shadow-lg">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-heart-circle-check"></i>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                            &gt; 80% ca xạ hình
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">Chẩn đoán Y học Hạt nhân (SPECT)</h3>
+                    <p class="text-slate-300/85 text-sm leading-relaxed mb-4">
+                        Đồng vị <strong>Technetium-99m (⁹⁹ᵐTc)</strong> chiếm hơn 80% tổng số quy trình chẩn đoán y học hạt nhân toàn cầu (khoảng 30–40 triệu ca/năm). Nó được gắn vào các phân tử dẫn đường để chụp xạ hình tưới máu cơ tim, phát hiện di căn xương, đánh giá chức năng não, thận và tuyến giáp.
+                    </p>
+                    <span class="inline-block text-xs font-mono px-3 py-1 rounded-lg bg-slate-900 text-emerald-300 border border-emerald-500/30">Dược chất phóng xạ ⁹⁹ᵐTc</span>
+                </div>
+
+                <!-- Thẻ 2: Chất ức chế ăn mòn tuyệt hảo -->
+                <div class="group glass-panel rounded-2xl p-6 sm:p-8 hover:-translate-y-1.5 hover:border-cyan-400/60 transition-all duration-300 shadow-lg">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                            55 ppm KTcO₄
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">Chất ức chế Ăn mòn Thép Tuyệt hảo</h3>
+                    <p class="text-slate-300/85 text-sm leading-relaxed mb-4">
+                        Ion pertechnetat (<span class="font-mono text-cyan-300">TcO₄⁻</span>) là chất chống gỉ sét hiệu quả nhất từng được biết đến đối với sắt và thép carbon. Chỉ cần một lượng vi lượng <strong>KTcO₄</strong> trong nước cũng ngăn chặn hoàn toàn quá trình oxy hóa trong các hệ thống làm mát kín hoặc lò phản ứng hạt nhân.
+                    </p>
+                    <span class="inline-block text-xs font-mono px-3 py-1 rounded-lg bg-slate-900 text-cyan-300 border border-cyan-500/30">Hệ thống vòng kín chuyên dụng</span>
+                </div>
+
+                <!-- Thẻ 3: Chất xúc tác hóa học đặc biệt -->
+                <div class="group glass-panel rounded-2xl p-6 sm:p-8 hover:-translate-y-1.5 hover:border-sky-400/60 transition-all duration-300 shadow-lg">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-flask-vial"></i>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                            Xúc tác kim loại d
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">Chất Xúc tác Hóa học Đặc biệt</h3>
+                    <p class="text-slate-300/85 text-sm leading-relaxed mb-4">
+                        Nhờ cấu hình electron <span class="font-mono text-sky-300">4d⁵ 5s²</span> linh hoạt, Technetium kim loại và các hợp chất oxit của nó thể hiện hoạt tính xúc tác chọn lọc cao trong phản ứng khử hydro (dehydrogenation) của rượu isopropyl và tổng hợp amoniac ở điều kiện đặc biệt.
+                    </p>
+                    <span class="inline-block text-xs font-mono px-3 py-1 rounded-lg bg-slate-900 text-sky-300 border border-sky-500/30">Đồng vị ⁹⁹Tc phát beta yếu</span>
+                </div>
+
+                <!-- Thẻ 4: Nghiên cứu vật lý thiên văn -->
+                <div class="group glass-panel rounded-2xl p-6 sm:p-8 hover:-translate-y-1.5 hover:border-amber-400/60 transition-all duration-300 shadow-lg">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                            Sao khổng lồ đỏ loại S
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">Chứng minh Tổng hợp Hạt nhân trong Sao</h3>
+                    <p class="text-slate-300/85 text-sm leading-relaxed mb-4">
+                        Vì đồng vị sống lâu nhất của Technetium cũng chỉ tồn tại vài triệu năm — ngắn hơn rất nhiều so với tuổi của một ngôi sao — việc phát hiện vạch quang phổ Tc trên bề mặt các <strong>ngôi sao khổng lồ đỏ</strong> đã chứng minh rằng các nguyên tố nặng đang được tổng hợp trực tiếp bên trong lõi sao.
+                    </p>
+                    <span class="inline-block text-xs font-mono px-3 py-1 rounded-lg bg-slate-900 text-amber-300 border border-amber-500/30">Vật lý Thiên văn Hạt nhân</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. LỊCH SỬ PHÁT HIỆN (TIMELINE) -->
+    <section id="lich-su" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Dòng thời gian khoa học</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Lịch sử Dự đoán & Khám phá Technetium</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Hành trình 68 năm đi tìm mảnh ghép bí ẩn ở ô số 43 của bảng tuần hoàn Mendeleev.
+                </p>
+            </div>
+
+            <div class="relative border-l-2 border-emerald-500/40 ml-4 sm:ml-8 space-y-10">
+                <!-- Mốc 1: 1869 -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-cyan-500 ring-4 ring-tcDark"></span>
+                    <div class="glass-panel rounded-2xl p-6 shadow-md">
+                        <span class="font-mono text-sm font-bold text-cyan-400">Năm 1869</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mt-1">Dmitri Mendeleev dự đoán nguyên tố "Eka-mangan"</h3>
+                        <p class="text-slate-300/85 text-sm mt-2 leading-relaxed">
+                            Khi xây dựng bảng tuần hoàn các nguyên tố hóa học, nhà bác học người Nga <strong>Dmitri Mendeleev</strong> nhận thấy một khoảng trống ngay bên dưới nguyên tố Mangan (ô số 43). Ông tự tin dự đoán sự tồn tại và tính chất của nguyên tố này, tạm gọi nó là <strong>Eka-mangan (Em)</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mốc 2: 1937 -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-emerald-400 ring-4 ring-tcDark shadow-lg shadow-emerald-400/50"></span>
+                    <div class="glass-panel rounded-2xl p-6 shadow-md border-emerald-400/40">
+                        <span class="font-mono text-sm font-bold text-emerald-400">Năm 1937</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mt-1">Carlo Perrier & Emilio Segrè tổng hợp thành công tại Palermo</h3>
+                        <p class="text-slate-300/85 text-sm mt-2 leading-relaxed">
+                            Hai nhà khoa học Ý <strong>Carlo Perrier</strong> và <strong>Emilio Segrè</strong> (Đại học Palermo) phân tích một lá molypden được bắn phá bằng hạt nhân deuteri từ máy gia tốc Cyclotron của <strong>Ernest Lawrence</strong> (Berkeley, Mỹ). Họ phân lập được nguyên tố số 43 — trở thành <strong>nguyên tố nhân tạo đầu tiên</strong> trong lịch sử nhân loại. Tên gọi <strong>Technetium</strong> được đặt theo từ tiếng Hy Lạp <em>"technetos"</em> (τεχνητός), có nghĩa là <strong>"nhân tạo"</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mốc 3: 1952 -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-amber-400 ring-4 ring-tcDark"></span>
+                    <div class="glass-panel rounded-2xl p-6 shadow-md">
+                        <span class="font-mono text-sm font-bold text-amber-400">Năm 1952</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mt-1">Paul Merrill phát hiện Technetium trên các ngôi sao khổng lồ đỏ</h3>
+                        <p class="text-slate-300/85 text-sm mt-2 leading-relaxed">
+                            Nhà thiên văn học người Mỹ <strong>Paul W. Merrill</strong> phát hiện các vạch hấp thụ đặc trưng của Technetium trong quang phổ ánh sáng từ các <strong>ngôi sao khổng lồ đỏ loại S</strong>. Khám phá chấn động này xác nhận các ngôi sao thực sự là "lò luyện nguyên tố" của vũ trụ.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-emerald-500/20 bg-slate-950 py-10 px-4 sm:px-6 lg:px-8 text-sm text-slate-400">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center justify-center sm:justify-start space-x-2.5">
+                <span class="w-7 h-7 rounded-lg cherenkov-gradient inline-flex items-center justify-center text-white font-mono text-xs font-bold">43</span>
+                <span class="text-slate-200 font-semibold">43 Tc | Technetium — Y học Hạt nhân & Vật lý Nguyên tử</span>
+            </div>
+            <p class="font-mono text-xs text-slate-500">Nhóm 7 • Chu kỳ 5 • Phân lớp d • [Kr] 4d⁵ 5s²</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT ĐIỀU KHIỂN MÔ HÌNH TƯƠNG TÁC -->
+    <script>
+        // =========================================================
+        // 1. ĐIỀU HƯỚNG MOBILE & LẬT MỞ THẺ NGUYÊN TỐ HERO
+        // =========================================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        let isTcCardOpen = false;
+        function toggleTcElementCard() {
+            const panel = document.getElementById('tc-card-extended');
+            const hint = document.getElementById('tc-card-hint');
+            const icon = document.getElementById('tc-card-icon');
+
+            isTcCardOpen = !isTcCardOpen;
+            if (isTcCardOpen) {
+                panel.classList.remove('hidden');
+                hint.textContent = 'Bấm lại để thu gọn thông số lượng tử';
+                icon.className = 'fa-solid fa-chevron-up text-cyan-400';
+            } else {
+                panel.classList.add('hidden');
+                hint.textContent = 'Bấm vào thẻ để lật mở thông số lượng tử chi tiết';
+                icon.className = 'fa-solid fa-hand-pointer text-emerald-400';
+            }
+        }
+
+        document.getElementById('tc-element-card').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleTcElementCard();
+            }
+        });
+
+        // =========================================================
+        // 2. MÔ HÌNH 1: NGUYÊN TỬ BOHR / ORBITAL TƯƠNG TÁC (CANVAS)
+        // =========================================================
+        const atomCanvas = document.getElementById('tc-atom-canvas');
+        const atomCtx = atomCanvas.getContext('2d');
+
+        // Cấu trúc 5 lớp vỏ của Technetium: K(2), L(8), M(18), N(13), O(2)
+        const shellsData = [
+            {
+                name: 'K',
+                n: 1,
+                count: 2,
+                subshells: '1s²',
+                isValence: false,
+                radiusRatio: 0.22,
+                speed: 0.024,
+                color: '#38bdf8',
+                title: 'Lớp K (n = 1) — 2 Electron lõi',
+                desc: 'Lớp vỏ trong cùng gần hạt nhân nhất, bão hòa với 2 electron ở phân lớp 1s². Chịu lực hút tĩnh điện cực mạnh từ 43 proton trong hạt nhân.'
+            },
+            {
+                name: 'L',
+                n: 2,
+                count: 8,
+                subshells: '2s² 2p⁶',
+                isValence: false,
+                radiusRatio: 0.36,
+                speed: -0.018,
+                color: '#22d3ee',
+                title: 'Lớp L (n = 2) — 8 Electron lõi',
+                desc: 'Lớp vỏ thứ hai bão hòa hoàn toàn với 8 electron (2e⁻ ở phân lớp 2s và 6e⁻ ở phân lớp 2p), tạo thành lớp khiên chắn điện tích hạt nhân.'
+            },
+            {
+                name: 'M',
+                n: 3,
+                count: 18,
+                subshells: '3s² 3p⁶ 3d¹⁰',
+                isValence: false,
+                radiusRatio: 0.52,
+                speed: 0.013,
+                color: '#06b6d4',
+                title: 'Lớp M (n = 3) — 18 Electron lõi',
+                desc: 'Lớp vỏ thứ ba lấp đầy toàn bộ 18 electron trên cả ba phân lớp 3s², 3p⁶ và 3d¹⁰, hoàn thiện cấu hình khí hiếm Krypton cùng lớp N bên ngoài.'
+            },
+            {
+                name: 'N',
+                n: 4,
+                count: 13,
+                subshells: '4s² 4p⁶ 4d⁵',
+                isValence: true,
+                radiusRatio: 0.70,
+                speed: -0.009,
+                color: '#10b981',
+                title: 'Lớp N (n = 4) — 13 Electron (Chứa 5e⁻ hóa trị 4d⁵)',
+                desc: 'Gồm 8 electron lõi (4s² 4p⁶) và 5 electron độc thân ở phân lớp 4d⁵. Chính 5 electron 4d⁵ này quyết định tính chất kim loại chuyển tiếp và các trạng thái oxi hóa đa dạng của Technetium.'
+            },
+            {
+                name: 'O',
+                n: 5,
+                count: 2,
+                subshells: '5s²',
+                isValence: true,
+                radiusRatio: 0.88,
+                speed: 0.0065,
+                color: '#34d399',
+                title: 'Lớp O (n = 5) — 2 Electron hóa trị ngoài cùng (5s²)',
+                desc: 'Lớp vỏ ngoài cùng chứa 2 electron ở phân lớp 5s². Kết hợp với phân lớp 4d⁵ tạo thành cấu hình hóa trị [Kr] 4d⁵ 5s² với tổng cộng 7 electron hóa trị (Nhóm 7).'
+            }
+        ];
+
+        // Tạo các hạt nucleon (43 proton + 55 neutron) cố định vị trí tương đối trong hạt nhân
+        const nucleons = [];
+        for (let i = 0; i < 98; i++) {
+            const isProton = i < 43;
+            const angle = i * 2.39996; // Góc vàng Fibonacci phân bố đều hình cầu
+            const r = Math.sqrt(i / 98) * 18;
+            nucleons.push({
+                x: Math.cos(angle) * r,
+                y: Math.sin(angle) * r,
+                isProton: isProton
+            });
+        }
+
+        let atomViewMode = 'all'; // 'all' | 'valence'
+        let speedMultiplier = 1;  // 1 | 2.5 | 0
+        let selectedShellIndex = null;
+        let hoveredShellIndex = null;
+        let atomAngleOffset = 0;
+
+        function resizeAtomCanvas() {
+            const wrapper = document.getElementById('atom-canvas-wrapper');
+            if (!wrapper) return;
+            const rect = wrapper.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            atomCanvas.width = rect.width * dpr;
+            atomCanvas.height = rect.height * dpr;
+            atomCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        window.addEventListener('resize', resizeAtomCanvas);
+
+        function setAtomViewMode(mode) {
+            atomViewMode = mode;
+            const btnAll = document.getElementById('btn-mode-all');
+            const btnValence = document.getElementById('btn-mode-valence');
+
+            if (mode === 'all') {
+                btnAll.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-emerald-600 text-white shadow-lg shadow-emerald-600/25';
+                btnValence.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-800/90 text-slate-300 hover:bg-slate-700 border border-slate-700';
+            } else {
+                btnValence.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-emerald-600 text-white shadow-lg shadow-emerald-600/25';
+                btnAll.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-800/90 text-slate-300 hover:bg-slate-700 border border-slate-700';
+            }
+        }
+
+        function cycleAtomSpeed() {
+            const label = document.getElementById('speed-label');
+            if (speedMultiplier === 1) {
+                speedMultiplier = 2.5;
+                label.textContent = 'Tốc độ: 2.5x (Nhanh)';
+            } else if (speedMultiplier === 2.5) {
+                speedMultiplier = 0;
+                label.textContent = 'Tạm dừng (0x)';
+            } else {
+                speedMultiplier = 1;
+                label.textContent = 'Tốc độ: 1x';
+            }
+        }
+
+        function selectShell(idx) {
+            selectedShellIndex = (selectedShellIndex === idx) ? null : idx;
+            updateShellInfoPanel();
+        }
+
+        function updateShellInfoPanel() {
+            const activeIdx = hoveredShellIndex !== null ? hoveredShellIndex : selectedShellIndex;
+            const badge = document.getElementById('selected-shell-badge');
+            const title = document.getElementById('shell-detail-title');
+            const desc = document.getElementById('shell-detail-desc');
+
+            // Cập nhật highlight danh sách nút
+            document.querySelectorAll('.shell-item').forEach((btn, idx) => {
+                if (idx === activeIdx) {
+                    btn.classList.add('bg-slate-800', 'border-emerald-400', 'ring-1', 'ring-emerald-400/50');
+                } else {
+                    btn.classList.remove('bg-slate-800', 'border-emerald-400', 'ring-1', 'ring-emerald-400/50');
+                }
+            });
+
+            if (activeIdx !== null && shellsData[activeIdx]) {
+                const s = shellsData[activeIdx];
+                badge.textContent = `Lớp ${s.name} • ${s.subshells}`;
+                title.textContent = s.title;
+                desc.textContent = s.desc;
+            } else {
+                badge.textContent = 'Tổng quan 5 lớp';
+                title.textContent = 'Cấu hình: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d⁵ 5s²';
+                desc.innerHTML = 'Hạt nhân gồm <strong>43 proton</strong> và <strong>55 neutron</strong> (đồng vị ⁹⁸Tc) nhấp nháy biểu thị trạng thái không bền phóng xạ. Các electron phân bố trên 5 lớp vỏ theo thứ tự: <strong>2 - 8 - 18 - 13 - 2</strong>.';
+            }
+        }
+
+        // Bắt sự kiện di chuột & bấm trực tiếp lên quỹ đạo trong Canvas
+        atomCanvas.addEventListener('mousemove', (e) => {
+            const rect = atomCanvas.getBoundingClientRect();
+            const cx = rect.width / 2;
+            const cy = rect.height / 2;
+            const maxR = Math.min(cx, cy) * 0.92;
+            const dx = e.clientX - rect.left - cx;
+            const dy = e.clientY - rect.top - cy;
+            const dist = Math.hypot(dx, dy);
+
+            let found = null;
+            shellsData.forEach((shell, idx) => {
+                const r = shell.radiusRatio * maxR;
+                if (Math.abs(dist - r) < 12) {
+                    found = idx;
+                }
+            });
+
+            if (found !== hoveredShellIndex) {
+                hoveredShellIndex = found;
+                updateShellInfoPanel();
+            }
+        });
+
+        atomCanvas.addEventListener('mouseleave', () => {
+            if (hoveredShellIndex !== null) {
+                hoveredShellIndex = null;
+                updateShellInfoPanel();
+            }
+        });
+
+        atomCanvas.addEventListener('click', () => {
+            if (hoveredShellIndex !== null) {
+                selectShell(hoveredShellIndex);
+            }
+        });
+
+        function renderAtomLoop(timestamp) {
+            const rect = atomCanvas.getBoundingClientRect();
+            const w = rect.width;
+            const h = rect.height;
+            if (w === 0 || h === 0) {
+                requestAnimationFrame(renderAtomLoop);
+                return;
+            }
+
+            const cx = w / 2;
+            const cy = h / 2;
+            const maxR = Math.min(cx, cy) * 0.92;
+
+            atomCtx.clearRect(0, 0, w, h);
+
+            // 1. Vẽ hào quang phóng xạ nhấp nháy quanh hạt nhân
+            const pulse = 0.5 + 0.5 * Math.sin(timestamp * 0.005);
+            const haloRadius = 32 + pulse * 14;
+            const haloGrad = atomCtx.createRadialGradient(cx, cy, 4, cx, cy, haloRadius);
+            haloGrad.addColorStop(0, 'rgba(16, 185, 129, 0.55)');
+            haloGrad.addColorStop(0.6, 'rgba(6, 182, 212, 0.22)');
+            haloGrad.addColorStop(1, 'rgba(9, 13, 22, 0)');
+            atomCtx.fillStyle = haloGrad;
+            atomCtx.beginPath();
+            atomCtx.arc(cx, cy, haloRadius, 0, Math.PI * 2);
+            atomCtx.fill();
+
+            // 2. Vẽ các quỹ đạo & Electron
+            const activeIdx = hoveredShellIndex !== null ? hoveredShellIndex : selectedShellIndex;
+
+            shellsData.forEach((shell, sIdx) => {
+                const r = shell.radiusRatio * maxR;
+                const isHighlighted = (activeIdx === sIdx);
+                const isDimmedInValence = (atomViewMode === 'valence' && !shell.isValence);
+
+                // Đường quỹ đạo
+                atomCtx.beginPath();
+                atomCtx.arc(cx, cy, r, 0, Math.PI * 2);
+                if (isHighlighted) {
+                    atomCtx.strokeStyle = '#34d399';
+                    atomCtx.lineWidth = 2.4;
+                } else if (isDimmedInValence) {
+                    atomCtx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+                    atomCtx.lineWidth = 1;
+                } else {
+                    atomCtx.strokeStyle = shell.isValence ? 'rgba(16, 185, 129, 0.35)' : 'rgba(56, 189, 248, 0.22)';
+                    atomCtx.lineWidth = shell.isValence ? 1.5 : 1.1;
+                }
+                atomCtx.stroke();
+
+                // Nhãn tên lớp vỏ (K, L, M, N, O) ở đỉnh quỹ đạo
+                atomCtx.font = '600 10px "JetBrains Mono", monospace';
+                atomCtx.fillStyle = isDimmedInValence ? 'rgba(148, 163, 184, 0.25)' : 'rgba(203, 213, 225, 0.75)';
+                atomCtx.fillText(shell.name, cx - 3, cy - r - 4);
+
+                // Các hạt Electron trên quỹ đạo
+                for (let e = 0; e < shell.count; e++) {
+                    // Trong chế độ lớp vỏ hóa trị: lớp N (13e) chỉ làm nổi bật 5e ngoài cùng (4d5), 8e lõi mờ đi
+                    const isCoreElectronInN = (sIdx === 3 && e < 8);
+                    const hideElectron = (atomViewMode === 'valence' && (!shell.isValence || isCoreElectronInN));
+
+                    const baseAngle = (e / shell.count) * Math.PI * 2;
+                    const currentAngle = baseAngle + atomAngleOffset * shell.speed;
+                    const ex = cx + Math.cos(currentAngle) * r;
+                    const ey = cy + Math.sin(currentAngle) * r;
+
+                    atomCtx.beginPath();
+                    atomCtx.arc(ex, ey, hideElectron ? 2.2 : (shell.isValence ? 4.2 : 3.4), 0, Math.PI * 2);
+
+                    if (hideElectron) {
+                        atomCtx.fillStyle = 'rgba(100, 116, 139, 0.22)';
+                        atomCtx.fill();
+                    } else {
+                        atomCtx.fillStyle = shell.isValence ? '#10b981' : '#38bdf8';
+                        atomCtx.shadowColor = shell.isValence ? '#10b981' : '#38bdf8';
+                        atomCtx.shadowBlur = isHighlighted ? 12 : 6;
+                        atomCtx.fill();
+                        atomCtx.shadowBlur = 0;
+
+                        // Lõi sáng trắng bên trong electron
+                        atomCtx.beginPath();
+                        atomCtx.arc(ex, ey, 1.4, 0, Math.PI * 2);
+                        atomCtx.fillStyle = '#ffffff';
+                        atomCtx.fill();
+                    }
+                }
+            });
+
+            // 3. Vẽ hạt nhân (43 proton màu xanh ngọc + 55 neutron màu xanh cyan)
+            const jitter = pulse * 0.6;
+            nucleons.forEach((nuc, idx) => {
+                const nx = cx + nuc.x + Math.sin(timestamp * 0.01 + idx) * jitter;
+                const ny = cy + nuc.y + Math.cos(timestamp * 0.01 + idx) * jitter;
+                atomCtx.beginPath();
+                atomCtx.arc(nx, ny, 2.7, 0, Math.PI * 2);
+                atomCtx.fillStyle = nuc.isProton ? '#10b981' : '#06b6d4';
+                atomCtx.fill();
+            });
+
+            // Chữ "43 Tc" nhỏ ở tâm hạt nhân
+            atomCtx.font = '800 10px "JetBrains Mono", monospace';
+            atomCtx.fillStyle = '#ffffff';
+            atomCtx.textAlign = 'center';
+            atomCtx.textBaseline = 'middle';
+            atomCtx.fillText('Tc', cx, cy);
+            atomCtx.textAlign = 'start';
+            atomCtx.textBaseline = 'alphabetic';
+
+            atomAngleOffset += speedMultiplier;
+            requestAnimationFrame(renderAtomLoop);
+        }
+
+        // =========================================================
+        // 3. MÔ HÌNH 2: CHU KỲ BÁN RÃ & PHÂN RÃ GAMMA 99mTc (6.01h)
+        // =========================================================
+        const HALF_LIFE_HOURS = 6.01;
+        let currentDecayHours = 0;
+        let decaySimInterval = null;
+
+        // Khởi tạo lưới 100 nguyên tử
+        function initNucleiGrid() {
+            const grid = document.getElementById('nuclei-grid-100');
+            grid.innerHTML = '';
+            for (let i = 0; i < 100; i++) {
+                const cell = document.createElement('div');
+                cell.id = `nucleus-cell-${i}`;
+                cell.className = 'aspect-square rounded-md bg-emerald-400 shadow-sm shadow-emerald-400/40 transition-colors duration-200 flex items-center justify-center text-[9px] font-mono font-bold text-slate-950';
+                cell.title = `Hạt nhân #${i + 1}`;
+                grid.appendChild(cell);
+            }
+        }
+
+        // Tạo thứ tự phân rã ngẫu nhiên cố định để hiệu ứng chuyển màu hạt nhân tự nhiên như phóng xạ thật
+        const decayOrderIndices = Array.from({ length: 100 }, (_, i) => i);
+        for (let i = decayOrderIndices.length - 1; i > 0; i--) {
+            const j = (i * 37 + 13) % (i + 1); // Hoán vị tất định mượt mà
+            [decayOrderIndices[i], decayOrderIndices[j]] = [decayOrderIndices[j], decayOrderIndices[i]];
+        }
+
+        function updateDecayUI(hours) {
+            currentDecayHours = parseFloat(hours);
+            const slider = document.getElementById('decay-time-slider');
+            slider.value = currentDecayHours;
+
+            // Công thức phân rã phóng xạ: N(t) = N0 * (1/2)^(t / t1/2)
+            const halfLivesElapsed = currentDecayHours / HALF_LIFE_HOURS;
+            const remainingFraction = Math.pow(0.5, halfLivesElapsed);
+            const remainingPct = remainingFraction * 100;
+            const decayedPct = 100 - remainingPct;
+
+            // Cập nhật chữ số hiển thị
+            document.getElementById('decay-time-display').textContent = `${currentDecayHours.toFixed(1)} giờ`;
+            document.getElementById('half-life-count-badge').textContent = `${halfLivesElapsed.toFixed(2)} chu kỳ bán rã`;
+            document.getElementById('remaining-pct-text').textContent = `${remainingPct.toFixed(1)}%`;
+            document.getElementById('decayed-pct-text').textContent = `${decayedPct.toFixed(1)}%`;
+            document.getElementById('gamma-intensity-text').textContent = `${remainingPct.toFixed(1)}%`;
+
+            // Cập nhật thanh tỷ lệ
+            document.getElementById('remaining-bar').style.width = `${remainingPct}%`;
+            document.getElementById('decayed-bar').style.width = `${decayedPct}%`;
+
+            // Cập nhật 100 ô hạt nhân
+            const activeCount = Math.round(remainingPct);
+            for (let rank = 0; rank < 100; rank++) {
+                const cellIndex = decayOrderIndices[rank];
+                const cell = document.getElementById(`nucleus-cell-${cellIndex}`);
+                if (!cell) continue;
+
+                if (rank < activeCount) {
+                    cell.className = 'aspect-square rounded-md bg-emerald-400 shadow-sm shadow-emerald-400/40 transition-colors duration-200';
+                } else {
+                    cell.className = 'aspect-square rounded-md bg-slate-800 border border-slate-700/80 transition-colors duration-200';
+                }
+            }
+
+            // Điều chỉnh độ sáng sóng phát xạ Gamma theo cường độ còn lại
+            const coreOpacity = Math.max(0.25, remainingFraction);
+            document.getElementById('gamma-core').style.opacity = coreOpacity.toFixed(2);
+            document.getElementById('gamma-ring-1').style.opacity = remainingFraction > 0.03 ? '1' : '0.15';
+            document.getElementById('gamma-ring-2').style.opacity = remainingFraction > 0.03 ? '1' : '0.15';
+        }
+
+        function onDecaySliderInput(val) {
+            stopDecaySimulation();
+            updateDecayUI(val);
+        }
+
+        function setDecayTime(hours) {
+            stopDecaySimulation();
+            updateDecayUI(hours);
+        }
+
+        function toggleDecaySimulation() {
+            if (decaySimInterval) {
+                stopDecaySimulation();
+            } else {
+                if (currentDecayHours >= 36) {
+                    currentDecayHours = 0;
+                }
+                const icon = document.getElementById('decay-play-icon');
+                const text = document.getElementById('decay-play-text');
+                icon.className = 'fa-solid fa-pause';
+                text.textContent = 'Tạm dừng mô phỏng';
+
+                decaySimInterval = setInterval(() => {
+                    currentDecayHours += 0.2;
+                    if (currentDecayHours >= 36) {
+                        currentDecayHours = 36;
+                        updateDecayUI(36);
+                        stopDecaySimulation();
+                        return;
+                    }
+                    updateDecayUI(currentDecayHours);
+                }, 80);
+            }
+        }
+
+        function stopDecaySimulation() {
+            if (decaySimInterval) {
+                clearInterval(decaySimInterval);
+                decaySimInterval = null;
+            }
+            document.getElementById('decay-play-icon').className = 'fa-solid fa-play';
+            document.getElementById('decay-play-text').textContent = 'Chạy mô phỏng thời gian thực';
+        }
+
+        function resetDecaySimulation() {
+            stopDecaySimulation();
+            updateDecayUI(0);
+        }
+
+        // Khởi chạy toàn bộ mô hình khi tải trang
+        window.addEventListener('load', () => {
+            resizeAtomCanvas();
+            requestAnimationFrame(renderAtomLoop);
+            initNucleiGrid();
+            updateDecayUI(0);
+        });
+    </script>
+</body>
+</html>
